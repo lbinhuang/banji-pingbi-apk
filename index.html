@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>班级评比 App 下载</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2329;--sub:#6b7280;--brand:#2563eb;--line:#e5e7eb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+  .card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+  .icon{width:56px;height:56px;border-radius:14px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;margin-bottom:16px}
+  h1{margin:0 0 6px;font-size:22px}
+  .sub{color:var(--sub);font-size:14px;margin:0 0 20px}
+  .meta{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:20px;font-size:14px;color:var(--sub)}
+  .meta div{display:flex;justify-content:space-between;padding:3px 0}
+  .meta b{color:var(--ink);font-weight:600}
+  .btn{display:block;width:100%;background:var(--brand);color:#fff;text-decoration:none;text-align:center;padding:14px;border-radius:10px;font-size:16px;font-weight:600}
+  .btn:active{opacity:.85}
+  .tip{margin-top:16px;font-size:13px;color:var(--sub);text-align:center}
+  .mask{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;align-items:flex-start;justify-content:flex-end;padding:64px 20px 0}
+  .mask.show{display:flex}
+  .bubble{background:#fff;border-radius:12px;padding:18px 20px;max-width:300px;box-shadow:0 12px 36px rgba(0,0,0,.2)}
+  .bubble strong{display:block;font-size:17px;margin-bottom:8px}
+  .bubble p{margin:0;color:var(--sub);font-size:14px}
+  .arrow{position:fixed;top:8px;right:18px;color:#fff;font-size:38px;line-height:1}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="icon">班</div>
+  <h1>班级评比 App</h1>
+  <p class="sub">安卓安装包下载</p>
+  <div class="meta">
+    <div><span>文件名</span><b>班级评比_1.0</b></div>
+    <div><span>版本号</span><b>1.0</b></div>
+    <div><span>大小</span><b>9.2 MB</b></div>
+    <div><span>格式</span><b>APK（Android）</b></div>
+  </div>
+  <a class="btn" id="dl" href="./banji-pingbi-1.0.apk" download="班级评比_1.0_20261024_debug.apk">下载 APK 安装包</a>
+  <p class="tip">下载完成后打开安装包，按提示即可安装。<br>如系统提示“未知来源”，请在设置中允许本浏览器安装应用。</p>
+</div>
+
+<div class="mask" id="mask">
+  <div class="arrow">☝</div>
+  <div class="bubble">
+    <strong>请在浏览器中打开</strong>
+    <p>微信内置浏览器会拦截 APK 下载。点击右上角「···」，选择「在浏览器中打开」，然后点击页面上的下载按钮即可安装。</p>
+  </div>
+</div>
+
+<script>
+  var ua = navigator.userAgent.toLowerCase();
+  if (ua.indexOf('micromessenger') !== -1) {
+    document.getElementById('mask').classList.add('show');
+  }
+</script>
+</body>
+</html>
